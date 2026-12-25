@@ -19,8 +19,9 @@ function resetGame()
   timer = 0
   flag = false
   carpoints = {x=330,y=470,radius=50,width=50,height=80,speed=500}
-  hurdles = {x=love.math.random(30,35),y=0,speed=love.math.random(30,35)}
+  hurdles = {x=love.math.random(30,35),y=0,width = love.math.random(75,150),height1 = love.math.random(80,170),speed=love.math.random(200,350)}
 end
+
 
 function love.keypressed(key)
   print("you pressed: "..key)
@@ -45,6 +46,8 @@ function love.update(dt)
   end
   if c or hurdles.y>600 then
     hurdles.x = love.math.random(30,770)
+    hurdles.width = love.math.random(70,180)
+    hurdles.height1 = love.math.random(80,170)
     hurdles.speed = love.math.random(200,400)
   end
   if hurdles.y>600 then
@@ -86,7 +89,7 @@ function love.draw()
   love.graphics.setColor(.3,.5,.9)
   love.graphics.print("Score: "..score,200,10)
   love.graphics.setColor(1,1,1)
-  love.graphics.rectangle("fill",hurdles.x,hurdles.y,30,50)
+  love.graphics.rectangle("fill",hurdles.x,hurdles.y,hurdles.width,hurdles.height1)
   love.graphics.print("Lives: "..lives,10,6,0,1.1)
   love.graphics.draw(sprite, carpoints.x, carpoints.y,0, 4, 4)
   love.graphics.line(200,0,200,600)
