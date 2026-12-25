@@ -5,7 +5,9 @@ sprite3:setFilter("nearest", "nearest") -- keeps the pixels sharp when the image
 
 -- in love.draw():
  -- x, y, rotation, scale x, scale y
-
+local song = love.audio.newSource("music/song.wav", "stream")
+song:setLooping(true)
+song:stop()
 function es.draw()
   love.graphics.setColor(1,5,1)
   love.graphics.rectangle("fill",0,0,800,900)

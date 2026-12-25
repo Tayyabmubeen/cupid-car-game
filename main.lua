@@ -4,6 +4,7 @@ local sprite = love.graphics.newImage("sprites/sprite.png")
 sprite:setFilter("nearest", "nearest")
 local sprite2 = love.graphics.newImage("sprites/sprite-2.png")
 sprite2:setFilter("nearest", "nearest")
+local soundEffect = love.audio.newSource("sfx/sound-effect.wav", "static")
 
 
 function love.load()
@@ -31,7 +32,7 @@ end
 function resethurdle(hurdle)
   hurdle.width = love.math.random(70,170)
   hurdle.height = love.math.random(80,170)
-  hurdle.speed = love.math.random(200,400)
+  hurdle.speed = love.math.random(200,600)
   hurdle.x = love.math.random(0,3)*200+100-hurdle.width/2
   hurdle.y = -hurdle.height
 end
@@ -43,13 +44,15 @@ function love.keypressed(key)
     love.graphics.setColor(1,1,1)
     start = 'play'
   end
+  if key == "escape" then
+    love.event.quit()
+  end
 end
 
 function love.update(dt)
   if start~="play" then
     return
   end
-  -- hurdle.y = hurdle.y+hurdle.speed*dt
   local w = sprite:getWidth()*4
   local h = sprite:getHeight()*4
   for i,hurdle in ipairs(hurdles) do
@@ -57,6 +60,7 @@ function love.update(dt)
     local c = (hurdle.x<carpoints.x+w and hurdle.x+hurdle.width>carpoints.x) and (hurdle.y<carpoints.y+h and hurdle.y+hurdle.height > carpoints.y)
 
     if c then
+      soundEffect:clone():play()
       lives = lives-1
       timer = 1
       resethurdle(hurdle)
@@ -107,7 +111,6 @@ function love.draw()
 
 
   end
-  -- love.graphics.rectangle("fill",hurdles.x,hurdles.y,hurdles.width,hurdles.height1)
   love.graphics.print("Lives: "..lives,10,6,0,1.1)
   love.graphics.draw(sprite, carpoints.x, carpoints.y,0, 4, 4)
   love.graphics.line(200,0,200,600)
