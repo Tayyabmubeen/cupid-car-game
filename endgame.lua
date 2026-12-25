@@ -1,6 +1,6 @@
 local es = {}
 function es.draw()
-  love.graphics.setColor(0.9,0.9,0.9)
+  love.graphics.setColor(.2,.1,.8)
   love.graphics.rectangle("fill",0,0,800,900)
   love.graphics.setColor(.2,.5,.9)
   love.graphics.setFont(tfont)

@@ -30,9 +30,10 @@ end
 
 function resethurdle(hurdle)
   hurdle.width = love.math.random(70,170)
-  hurdle.speed = love.math.random(200,400)
-  hurdle.x = love.math.random(30,770)
   hurdle.height = love.math.random(80,170)
+  hurdle.speed = love.math.random(200,400)
+  hurdle.x = love.math.random(0,3)*200+100-hurdle.width/2
+  hurdle.y = -hurdle.height
 end
 
 function love.keypressed(key)
@@ -53,7 +54,7 @@ function love.update(dt)
   local h = sprite:getHeight()*4
   for i,hurdle in ipairs(hurdles) do
     hurdle.y = hurdle.y+hurdle.speed*dt
-    local c = (hurdle.x<carpoints.x+w and hurdle.x>carpoints.x) and (hurdle.y<carpoints.y+h and hurdle.y+28>= carpoints.y)
+    local c = (hurdle.x<carpoints.x+w and hurdle.x+hurdle.width>carpoints.x) and (hurdle.y<carpoints.y+h and hurdle.y+hurdle.height > carpoints.y)
 
     if c then
       lives = lives-1
@@ -61,8 +62,8 @@ function love.update(dt)
       resethurdle(hurdle)
     end
     if hurdle.y>600 then
-        hurdle.y =0
         score = score+1
+        resethurdle(hurdle)
     end
   end
   if timer>0 then
@@ -92,6 +93,7 @@ function love.draw()
   end
   if start== "over" then
     es.draw()
+    return
   end
   if timer<1 and timer >0 then
     love.graphics.draw(sprite2,carpoints.x,carpoints.y-50,0,5,5)
@@ -101,7 +103,7 @@ function love.draw()
   love.graphics.print("Score: "..score,200,10)
   love.graphics.setColor(1,1,1)
   for i,hurdle in ipairs(hurdles) do
-    love.graphics.rectangle("fill",hurdle.x,hurdle.y-50,hurdle.width,hurdle.height)
+    love.graphics.rectangle("fill",hurdle.x,hurdle.y,hurdle.width,hurdle.height)
 
 
   end
