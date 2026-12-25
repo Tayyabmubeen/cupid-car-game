@@ -1,4 +1,9 @@
 local ss = {}
+-- The editor makes music/song.wav again from music/song.song whenever you save.
+local song = love.audio.newSource("music/song.wav", "stream")
+song:setLooping(true)
+song:play()
+
 function ss.draw()
   love.graphics.setFont(tfont)
   love.graphics.print("Save the Car From Hurdles",20,200,0,1.2)

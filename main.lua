@@ -114,3 +114,5 @@ function love.draw()
   love.graphics.line(400,0,400,600)
   love.graphics.line(600,0,600,600)
 end
+
+
