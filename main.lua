@@ -16,7 +16,7 @@ end
 function resetGame()
   lives = 3
   score = 0
-  timer = 1.5
+  timer = 0
   flag = false
   carpoints = {x=330,y=470,radius=50,width=50,height=80,speed=500}
   hurdles = {x=love.math.random(30,35),y=0,speed=love.math.random(30,35)}
@@ -38,10 +38,10 @@ function love.update(dt)
   hurdles.y = hurdles.y+hurdles.speed*dt
   local w = sprite:getWidth()*4
   local h = sprite:getHeight()*4
-  local c = (hurdles.x<carpoints.x+w and hurdles.x+30>carpoints.x) and (hurdles.y<carpoints.y+h and hurdles.y+50>= carpoints.y)
+  local c = (hurdles.x<carpoints.x+w and hurdles.x>carpoints.x) and (hurdles.y<carpoints.y+h and hurdles.y+28>= carpoints.y)
   if c then
-
     lives = lives-1
+    timer = 1
   end
   if c or hurdles.y>600 then
     hurdles.x = love.math.random(30,770)
@@ -52,7 +52,8 @@ function love.update(dt)
       score = score+1
   end
   if timer>0 then
-    timer = timer-dt/100
+    timer = timer-dt
+
   end
   if love.keyboard.isDown("left") then carpoints.x = carpoints.x - carpoints.speed * dt end
   if love.keyboard.isDown("right") then carpoints.x = carpoints.x + carpoints.speed * dt end
@@ -67,9 +68,6 @@ function love.update(dt)
     carpoints.x=375
     carpoints.y=510
   end
-  if timer==0 then
-    timer = 1.5
-  end
 
 end
 
@@ -81,12 +79,8 @@ function love.draw()
   if start== "over" then
     es.draw()
   end
-  if f then
-    love.graphics.draw(sprite2, 100, 100)
-    f = false
-  end
-  if timer>0 and c then
-    love.graphics.draw(sprite2,carpoints.x,carpoints.y,0,5,5)
+  if timer<1 and timer >0 then
+    love.graphics.draw(sprite2,carpoints.x,carpoints.y-50,0,5,5)
   end
 
   love.graphics.setColor(.3,.5,.9)
