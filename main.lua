@@ -1,4 +1,4 @@
--- sprites/sprite.png: 32×32
+local ss = require("startscrean")
 local sprite = love.graphics.newImage("sprites/sprite.png")
 sprite:setFilter("nearest", "nearest") -- keeps the pixels sharp when the image is scaled
 
@@ -6,6 +6,8 @@ sprite:setFilter("nearest", "nearest") -- keeps the pixels sharp when the image 
  -- x, y, rotation, scale x, scale y
 
 function love.load()
+  tfont = love.graphics.newFont(50)
+  font = love.graphics.newFont(25)
   resetGame()
   start = "start"
 end
@@ -35,6 +37,10 @@ end
 
 
 function love.draw()
+  if start == "start" then
+    ss.draw()
+    return
+  end
 
   -- love.graphics.rectangle("fill",carpoints.x,carpoints.y,carpoints.width,carpoints.height)
   love.graphics.print("Lives: "..lives,10,6,0,1.5)
