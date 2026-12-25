@@ -2,6 +2,9 @@ local ss = require("startscrean")
 local es = require("endgame")
 local sprite = love.graphics.newImage("sprites/sprite.png")
 sprite:setFilter("nearest", "nearest")
+local sprite2 = love.graphics.newImage("sprites/sprite-2.png")
+sprite2:setFilter("nearest", "nearest")
+
 
 function love.load()
   tfont = love.graphics.newFont(50)
@@ -12,7 +15,11 @@ end
 
 function resetGame()
   lives = 3
+  score = 0
+  timer = 1.5
+  flag = false
   carpoints = {x=330,y=470,radius=50,width=50,height=80,speed=500}
+  hurdles = {x=love.math.random(30,35),y=0,speed=love.math.random(30,35)}
 end
 
 function love.keypressed(key)
@@ -24,11 +31,28 @@ function love.keypressed(key)
   end
 end
 
-
 function love.update(dt)
-
   if start~="play" then
     return
+  end
+  hurdles.y = hurdles.y+hurdles.speed*dt
+  local w = sprite:getWidth()*4
+  local h = sprite:getHeight()*4
+  local c = (hurdles.x<carpoints.x+w and hurdles.x+30>carpoints.x) and (hurdles.y<carpoints.y+h and hurdles.y+50>= carpoints.y)
+  if c then
+
+    lives = lives-1
+  end
+  if c or hurdles.y>600 then
+    hurdles.x = love.math.random(30,770)
+    hurdles.speed = love.math.random(200,400)
+  end
+  if hurdles.y>600 then
+      hurdles.y =0
+      score = score+1
+  end
+  if timer>0 then
+    timer = timer-dt/100
   end
   if love.keyboard.isDown("left") then carpoints.x = carpoints.x - carpoints.speed * dt end
   if love.keyboard.isDown("right") then carpoints.x = carpoints.x + carpoints.speed * dt end
@@ -43,28 +67,35 @@ function love.update(dt)
     carpoints.x=375
     carpoints.y=510
   end
+  if timer==0 then
+    timer = 1.5
+  end
 
 end
-
 
 function love.draw()
   if start == "start" then
     ss.draw()
     return
   end
+  if start== "over" then
+    es.draw()
+  end
+  if f then
+    love.graphics.draw(sprite2, 100, 100)
+    f = false
+  end
+  if timer>0 and c then
+    love.graphics.draw(sprite2,carpoints.x,carpoints.y,0,5,5)
+  end
 
-  -- love.graphics.rectangle("fill",carpoints.x,carpoints.y,carpoints.width,carpoints.height)
-  love.graphics.print("Lives: "..lives,10,6,0,1.5)
+  love.graphics.setColor(.3,.5,.9)
+  love.graphics.print("Score: "..score,200,10)
+  love.graphics.setColor(1,1,1)
+  love.graphics.rectangle("fill",hurdles.x,hurdles.y,30,50)
+  love.graphics.print("Lives: "..lives,10,6,0,1.1)
   love.graphics.draw(sprite, carpoints.x, carpoints.y,0, 4, 4)
   love.graphics.line(200,0,200,600)
   love.graphics.line(400,0,400,600)
   love.graphics.line(600,0,600,600)
 end
-
-
-
--- function love.keypressed(key)
---   if key == "escape" then
---     love.event.quit()
---   end
--- end
