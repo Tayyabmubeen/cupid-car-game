@@ -1,9 +1,7 @@
 local ss = require("startscrean")
+local es = require("endgame")
 local sprite = love.graphics.newImage("sprites/sprite.png")
-sprite:setFilter("nearest", "nearest") -- keeps the pixels sharp when the image is scaled
-
--- in love.draw():
- -- x, y, rotation, scale x, scale y
+sprite:setFilter("nearest", "nearest")
 
 function love.load()
   tfont = love.graphics.newFont(50)
@@ -17,8 +15,21 @@ function resetGame()
   carpoints = {x=330,y=470,radius=50,width=50,height=80,speed=500}
 end
 
+function love.keypressed(key)
+  print("you pressed: "..key)
+  if (key=="return" or key == "kpenter") and start ~='play' then
+    resetGame()
+    love.graphics.setColor(1,1,1)
+    start = 'play'
+  end
+end
+
+
 function love.update(dt)
 
+  if start~="play" then
+    return
+  end
   if love.keyboard.isDown("left") then carpoints.x = carpoints.x - carpoints.speed * dt end
   if love.keyboard.isDown("right") then carpoints.x = carpoints.x + carpoints.speed * dt end
   if love.keyboard.isDown("up") then carpoints.y = carpoints.y - carpoints.speed * dt end
@@ -52,8 +63,8 @@ end
 
 
 
-function love.keypressed(key)
-  if key == "escape" then
-    love.event.quit()
-  end
-end
+-- function love.keypressed(key)
+--   if key == "escape" then
+--     love.event.quit()
+--   end
+-- end
