@@ -1,11 +1,18 @@
-local car = require("car")
+-- sprites/sprite.png: 32×32
+local sprite = love.graphics.newImage("sprites/sprite.png")
+sprite:setFilter("nearest", "nearest") -- keeps the pixels sharp when the image is scaled
+
+-- in love.draw():
+ -- x, y, rotation, scale x, scale y
+
 function love.load()
-  carpoints = {x=375,y=500,radius=50,width=50,height=80,speed=300}
-  lives = 3
+  resetGame()
+  start = "start"
 end
 
 function resetGame()
   lives = 3
+  carpoints = {x=330,y=470,radius=50,width=50,height=80,speed=500}
 end
 
 function love.update(dt)
@@ -14,20 +21,29 @@ function love.update(dt)
   if love.keyboard.isDown("right") then carpoints.x = carpoints.x + carpoints.speed * dt end
   if love.keyboard.isDown("up") then carpoints.y = carpoints.y - carpoints.speed * dt end
   if love.keyboard.isDown("down") then carpoints.y = carpoints.y + carpoints.speed * dt end
-  if carpoints.x>=745 then carpoints.x = 745 end
-  if carpoints.y>=515 then carpoints.y = 515 end
-  if carpoints.x<10 then carpoints.x = 10 end
-  if carpoints.y<10 then carpoints.y = 10 end
+  if carpoints.x>=690 then carpoints.x = 690 end
+  if carpoints.y>=480 then carpoints.y = 480 end
+  if carpoints.x<-10 then carpoints.x = -10 end
+  if carpoints.y<-10 then carpoints.y = -10  end
+  if lives==0 then
+    start = "over"
+    carpoints.x=375
+    carpoints.y=510
+  end
+
 end
+
 
 function love.draw()
 
-  love.graphics.rectangle("fill",carpoints.x,carpoints.y,carpoints.width,carpoints.height)
+  -- love.graphics.rectangle("fill",carpoints.x,carpoints.y,carpoints.width,carpoints.height)
   love.graphics.print("Lives: "..lives,10,6,0,1.5)
+  love.graphics.draw(sprite, carpoints.x, carpoints.y,0, 4, 4)
   love.graphics.line(200,0,200,600)
   love.graphics.line(400,0,400,600)
   love.graphics.line(600,0,600,600)
 end
+
 
 
 function love.keypressed(key)
