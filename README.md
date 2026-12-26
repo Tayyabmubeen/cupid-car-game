@@ -1,6 +1,6 @@
 # Car game
 
-[![Car game](https://cupid.hackclub.com/api/games/n4tv1xhvye/thumbnail.png?v=c3adcabead6b)](https://cupid.hackclub.com/play/n4tv1xhvye)
+[![Car game](https://cupid.hackclub.com/api/games/n4tv1xhvye/thumbnail.png?v=06aa747c2bfb)](https://cupid.hackclub.com/play/n4tv1xhvye)
 
 **[Play it on Cupid](https://cupid.hackclub.com/play/n4tv1xhvye)**
 
